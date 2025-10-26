@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人日记本</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #5d7baf;
+            --secondary-color: #8aa4d2;
+            --accent-color: #ff9a76;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #ff7a4d;
+            transform: translateY(-2px);
+        }
+        
+        .search-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 25px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(93, 123, 175, 0.2);
+        }
+        
+        .search-btn {
+            padding: 12px 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .search-btn:hover {
+            background-color: var(--primary-color);
+        }
+        
+        .content {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .diary-list {
+            flex: 1;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }.diary-item {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.diary-item:hover {
+    background-color: #f8f9fa;
+}
+
+.diary-item:last-child {
+    border-bottom: none;
+}
+
+.diary-item.active {
+    background-color: #e9f5ff;
+    border-left: 4px solid var(--primary-color);
+}
+
+.diary-info {
+    flex: 1;
+}
+
+.diary-date {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.diary-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--dark-color);
+}
+
+.diary-preview {
+    font-size: 0.95rem;
+    color: #6c757d;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.diary-actions {
+    display: flex;
+    gap: 10px;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.diary-item:hover .diary-actions {
+    opacity: 1;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #6c757d;
+    transition: var(--transition);
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.edit-btn:hover {
+    color: var(--primary-color);
+    background-color: rgba(93, 123, 175, 0.1);
+}
+
+.delete-btn:hover {
+    color: var(--danger-color);
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+.diary-editor {
+    flex: 2;
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.editor-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.editor-body {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(93, 123, 175, 0.2);
+}
+
+textarea.form-control {
+    min-height: 300px;
+    resize: vertical;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+.editor-footer {
+    padding: 20px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid #6c757d;
+    color: #6c757d;
+}
+
+.btn-outline:hover {
+    background-color: #6c757d;
+    color: white;
+}        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #adb5bd;
+        }
+        
+        .empty-state h3 {
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .stat-card {
+            flex: 1;
+            background-color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-book"></i>
+                <h1>我的个人日记本</h1>
+            </div>
+            <button id="new-diary-btn" class="btn btn-primary">
+                <i class="fas fa-plus"></i> 写新日记
+            </button>
+        </header>
+        
+        <div class="search-container">
+            <input type="text" id="search-input" class="search-input" placeholder="搜索日记标题或内容...">
+            <button id="search-btn" class="search-btn">
+                <i class="fas fa-search"></i> 搜索
+            </button>
+        </div>
+        
+        <div class="content">
+            <div class="diary-list" id="diary-list">
+                <div class="empty-state">
+                    <i class="fas fa-book-open"></i>
+                    <h3>还没有日记</h3>
+                    <p>点击"写新日记"开始记录你的生活</p>
+                </div>
+            </div>
+            
+            <div class="diary-editor">
+                <div class="editor-header">
+                    <h2 id="editor-title">新建日记</h2>
+                </div>
+                <div class="editor-body">
+                    <div class="form-group">
+                        <label for="diary-date">日期</label>
+                        <input type="date" id="diary-date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="diary-title">标题</label>
+                        <input type="text" id="diary-title" class="form-control" placeholder="给日记起个标题...">
+                    </div>
+                    <div class="form-group">
+                        <label for="diary-content">内容</label>
+                        <textarea id="diary-content" class="form-control" placeholder="今天发生了什么..."></textarea>
+                    </div>
+                </div>
+                <div class="editor-footer">
+                    <button class="btn btn-outline" id="cancel-btn">取消</button>
+                    <button class="btn btn-primary" id="save-diary-btn">保存日记</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="total-diaries">0</div>
+                <div class="stat-label">总日记数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="this-month">0</div>
+                <div class="stat-label">本月日记</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="today-diaries">0</div>
+                <div class="stat-label">今日日记</div>
+            </div>
+        </div>
+    </div><script>
+    // 日记数据存储
+    let diaries = JSON.parse(localStorage.getItem('diaries')) || [];
+    let currentEditingId = null;
+    
+    // DOM元素
+    const diaryList = document.getElementById('diary-list');
+    const newDiaryBtn = document.getElementById('new-diary-btn');
+    const saveDiaryBtn = document.getElementById('save-diary-btn');
+    const cancelBtn = document.getElementById('cancel-btn');
+    const searchInput = document.getElementById('search-input');
+    const searchBtn = document.getElementById('search-btn');
+    const diaryDate = document.getElementById('diary-date');
+    const diaryTitle = document.getElementById('diary-title');
+    const diaryContent = document.getElementById('diary-content');
+    const editorTitle = document.getElementById('editor-title');
+    const totalDiariesEl = document.getElementById('total-diaries');
+    const thisMonthEl = document.getElementById('this-month');
+    const todayDiariesEl = document.getElementById('today-diaries');
+    
+    // 初始化
+    document.addEventListener('DOMContentLoaded', function() {
+        // 设置默认日期为今天
+        const today = new Date().toISOString().split('T')[0];
+        diaryDate.value = today;
+        
+        renderDiaryList();
+        updateStats();
+        
+        // 事件监听
+        newDiaryBtn.addEventListener('click', openNewDiary);
+        saveDiaryBtn.addEventListener('click', saveDiary);
+        cancelBtn.addEventListener('click', resetEditor);
+        searchBtn.addEventListener('click', searchDiaries);
+        searchInput.addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                searchDiaries();
+            }
+        });
+    });
+    
+    // 渲染日记列表
+    function renderDiaryList(diariesToRender = diaries) {
+        if (diariesToRender.length === 0) {
+            diaryList.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-book-open"></i>
+                    <h3>还没有日记</h3>
+                    <p>点击"写新日记"开始记录你的生活</p>
+                </div>
+            `;
+            return;
+        }
+        
+        // 按日期倒序排列
+        diariesToRender.sort((a, b) => new Date(b.date) - new Date(a.date));
+        
+        diaryList.innerHTML = diariesToRender.map(diary => `
+            <div class="diary-item ${currentEditingId === diary.id ? 'active' : ''}" data-id="${diary.id}">
+                <div class="diary-info">
+                    <div class="diary-date">${formatDate(diary.date)}</div>
+                    <div class="diary-title">${diary.title}</div>
+                    <div class="diary-preview">${diary.content.substring(0, 100)}${diary.content.length > 100 ? '...' : ''}</div>
+                </div>
+                <div class="diary-actions">
+                    <button class="action-btn edit-btn" data-id="${diary.id}">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="action-btn delete-btn" data-id="${diary.id}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        `).join('');
+        
+        // 添加点击事件
+        document.querySelectorAll('.diary-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (!e.target.closest('.diary-actions')) {
+                    const diaryId = this.getAttribute('data-id');
+                    openDiaryForEditing(diaryId);
+                }
+            });
+        });
+        
+        // 添加编辑和删除按钮事件
+        document.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const diaryId = this.getAttribute('data-id');
+                openDiaryForEditing(diaryId);
+            });
+        });    document.querySelectorAll('.delete-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const diaryId = this.getAttribute('data-id');
+            deleteDiary(diaryId);
+        });
+    });
+}
+
+// 打开新建日记
+function openNewDiary() {
+    currentEditingId = null;
+    editorTitle.textContent = '新建日记';
+    diaryDate.value = new Date().toISOString().split('T')[0];
+    diaryTitle.value = '';
+    diaryContent.value = '';
+    
+    // 移除所有活动状态
+    document.querySelectorAll('.diary-item').forEach(item => {
+        item.classList.remove('active');
+    });
+}
+
+// 打开日记进行编辑
+function openDiaryForEditing(diaryId) {
+    const diary = diaries.find(d => d.id === diaryId);
+    if (!diary) return;
+    
+    currentEditingId = diaryId;
+    editorTitle.textContent = '编辑日记';
+    diaryDate.value = diary.date;
+    diaryTitle.value = diary.title;
+    diaryContent.value = diary.content;
+    
+    // 更新活动状态
+    document.querySelectorAll('.diary-item').forEach(item => {
+        if (item.getAttribute('data-id') === diaryId) {
+            item.classList.add('active');
+        } else {
+            item.classList.remove('active');
+        }
+    });
+}
+
+// 保存日记
+function saveDiary() {
+    const date = diaryDate.value;
+    const title = diaryTitle.value.trim();
+    const content = diaryContent.value.trim();
+    
+    if (!date || !title || !content) {
+        alert('请填写所有字段');
+        return;
+    }
+    
+    if (currentEditingId) {
+        // 更新现有日记
+        const index = diaries.findIndex(d => d.id === currentEditingId);
+        if (index !== -1) {
+            diaries[index] = {
+                ...diaries[index],
+                date,
+                title,
+                content,
+                updatedAt: new Date().toISOString()
+            };
+        }
+    } else {
+        // 创建新日记
+        const newDiary = {
+            id: generateId(),
+            date,
+            title,
+            content,
+            createdAt: new Date().toISOString()
+        };
+        diaries.unshift(newDiary);
+        currentEditingId = newDiary.id;
+    }
+    
+    // 保存到本地存储
+    localStorage.setItem('diaries', JSON.stringify(diaries));
+    
+    // 更新UI
+    renderDiaryList();
+    updateStats();
+}
+
+// 删除日记
+function deleteDiary(diaryId) {
+    if (!confirm('确定要删除这篇日记吗？此操作不可撤销。')) {
+        return;
+    }
+    
+    diaries = diaries.filter(d => d.id !== diaryId);
+    
+    if (currentEditingId === diaryId) {
+        resetEditor();
+    }
+    
+    localStorage.setItem('diaries', JSON.stringify(diaries));
+    renderDiaryList();
+    updateStats();
+}
+
+// 重置编辑器
+function resetEditor() {
+    currentEditingId = null;
+    editorTitle.textContent = '新建日记';
+    diaryDate.value = new Date().toISOString().split('T')[0];
+    diaryTitle.value = '';
+    diaryContent.value = '';
+    
+    // 移除所有活动状态
+    document.querySelectorAll('.diary-item').forEach(item => {
+        item.classList.remove('active');
+    });
+}        // 搜索日记
+        function searchDiaries() {
+            const query = searchInput.value.trim().toLowerCase();
+            
+            if (!query) {
+                renderDiaryList();
+                return;
+            }
+            
+            const filteredDiaries = diaries.filter(diary => 
+                diary.title.toLowerCase().includes(query) || 
+                diary.content.toLowerCase().includes(query)
+            );
+            
+            renderDiaryList(filteredDiaries);
+        }
+        
+        // 更新统计信息
+        function updateStats() {
+            totalDiariesEl.textContent = diaries.length;
+            
+            const today = new Date().toISOString().split('T')[0];
+            const todayDiaries = diaries.filter(d => d.date === today).length;
+            todayDiariesEl.textContent = todayDiaries;
+            
+            const currentMonth = new Date().getMonth();
+            const currentYear = new Date().getFullYear();
+            const thisMonthDiaries = diaries.filter(d => {
+                const diaryDate = new Date(d.date);
+                return diaryDate.getMonth() === currentMonth && diaryDate.getFullYear() === currentYear;
+            }).length;
+            thisMonthEl.textContent = thisMonthDiaries;
+        }
+        
+        // 工具函数：生成唯一ID
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+        
+        // 工具函数：格式化日期
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+            return new Date(dateString).toLocaleDateString('zh-CN', options);
+        }
+    </script>
+</body>
+</html>
